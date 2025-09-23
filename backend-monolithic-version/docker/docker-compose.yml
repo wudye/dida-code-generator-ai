@@ -1,0 +1,73 @@
+
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/usr/share/prometheus/console_libraries'
+      - '--web.console.templates=/usr/share/prometheus/consoles'
+    ports:
+      - "9090:9090"
+    restart: unless-stopped
+
+
+  grafana:
+      image: grafana/grafana:latest
+      container_name: grafana
+      environment:
+        - GF_SECURITY_ADMIN_USER=admin
+        - GF_SECURITY_ADMIN_PASSWORD=admin
+      volumes:
+        - ./grafana/datasources.yml:/etc/grafana/provisioning/datasources.yml
+      ports:
+        - "3000:3000"
+      depends_on:
+        - prometheus
+      restart: unless-stopped
+
+
+  redis:
+      image: redis:latest
+      container_name: redis
+      ports:
+          - "6379:6379"
+      volumes:
+          - redis_data:/data
+      restart: unless-stopped
+  mysql:
+      image: mysql:8.0
+      container_name: mysql
+      environment:
+          MYSQL_ROOT_PASSWORD: 123456
+          MYSQL_DATABASE: dida_ai
+      ports:
+          - "3306:3306"
+      volumes:
+        - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+        - mysql_data:/var/lib/mysql
+      restart: unless-stopped
+
+  minio:
+    image: minio/minio:latest
+    container_name: minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin123
+      MINIO_BUCKETS: dida-ai-bucket
+    command: server /data --console-address ":9001"
+    volumes:
+      - ./minio-data:/data
+
+volumes:
+  prometheus_data:
+  redis_data:
+  mysql_data:
+  minio-data:

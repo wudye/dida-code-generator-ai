@@ -1,0 +1,28 @@
+scrape_configs:
+#  - job_name 不需要和 Spring Boot 项目的 application name 保持一致。
+#  - job_name 只是 Prometheus 配置中的一个标识，用于区分不同的抓取任务。你可以自定义为任何有意义的名字。
+  - job_name: 'dida-backend-monolithic'
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['localhost:8080']
+        labels:
+          group: 'production'
+
+
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+
+# 告警管理器配置 (可选)
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          # - alertmanager:9093
+
+# 规则文件配置
+rule_files:
+# - "alert_rules.yml"  # 可以添加告警规则

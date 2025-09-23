@@ -1,0 +1,197 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+    session:
+      cookie:
+        max-age: 2592000
+ # session.cookie.max-age: 2592000 ?? Session Cookie ????????
+ # ????????????????? 30 ??????????
+ # Cookie??????????
+spring:
+  application:
+    name: dida-ai-monolithic
+  session:
+    store-type: redis
+    timeout: 2592000 # 30??????
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/dida_ai
+    username: root
+    password: 123456
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 30000
+      max-lifetime: 600000
+      connection-timeout: 30000
+      pool-name: HikariCP
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+#      spring.data.redis.ttl ?? Spring Boot ???????????????? application.yml ???????????????
+      ttl: 3600 # 1??????? ?????????
+      timeout: 2000 # 2??????? ??????
+    # spring.data.redis.ttl ? timeout ????
+    # 1. spring.data.redis.ttl ???????????????????????????????????
+    # 2. timeout ? spring.session.timeout ???????????Session?????????????????????????
+  # ttl?Time To Live????????????????????????????????????
+ # timeout ? spring.session.timeout ???????????Session?????????????????????????
+      retryDelayStrategy: FullJitterDelay
+      reconnectionDelayStrategy: EqualJitterDelay
+
+# springdoc-openapi
+springdoc:
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.mwu.controller
+
+#  @Configuration
+#  public class SpringDocConfig {
+#
+#  @Bean
+#  public GroupedOpenApi defaultApi() {
+#  return GroupedOpenApi.builder()
+#  .group("default")
+#  .pathsToMatch("/**")
+#  .packagesToScan("com.mwu.controller")
+#  .build();
+#}
+#}
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: always
+    prometheus:
+      access: unrestricted
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+      percentiles:
+        http.server.requests: 0.5,0.75,0.95,0.99
+logging:
+  level:
+    root: info
+    org.springframework.web: debug
+  file:
+    path: ./logs
+  pattern:
+    file: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+
+
+## AI
+#langchain4j:
+#  open-ai:
+#    chat-model:
+#      base-url: https://api.deepseek.com
+#      api-key: sk-788914118a4b488299999a7cc10cdfd7
+#      model-name: deepseek-chat
+#      #      strict-json-schema: true
+#      #      response-format: json_object
+#      max-tokens: 8192
+#      log-requests: true
+#      log-responses: true
+#      max-retries: 3
+#    streaming-chat-model:
+#      base-url: https://api.deepseek.com
+#      api-key: sk-788914118a4b488299999a7cc10cdfd7
+#      model-name: deepseek-chat
+#      max-tokens: 8192
+#      log-requests: true
+#      log-responses: true
+#    # ?? AI ???????????????
+#    reasoning-streaming-chat-model:
+#      base-url: https://api.deepseek.com
+#      api-key: sk-788914118a4b488299999a7cc10cdfd7
+#      model-name: deepseek-reasoner
+#      max-tokens: 32768
+#      temperature: 0.1
+#      log-requests: true
+#      log-responses: true
+#    # ???? AI ???????????????
+#    routing-chat-model:
+#      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+#      api-key: sk-788914118a4b488299999a7cc10cdfd7
+#      model-name: deepseek-chat
+#      max-tokens: 100
+#      log-requests: true
+#      log-responses: true
+
+
+langchain4j:
+  embedding-store:
+    redis:
+      host: localhost
+      port: 6379
+      ttl: 86400 # 1 day
+  open-ai:
+    chat-model:
+      base-url: http://localhost:11434
+      model-name: deepseek-r1:1.5b
+      max-tokens: 8192
+      log-requests: true
+      log-responses: true
+    streaming-chat-model:
+      base-url: http://localhost:11434
+      model-name: deepseek-r1:1.5b
+      max-tokens: 8192
+      log-requests: true
+      log-responses: true
+    # ... 其他 open-ai 配置 ...
+    routing-chat-model:
+      base-url: http://localhost:11434
+      model-name: qwen:0.5b
+      max-tokens: 8192
+      log-requests: true
+      log-responses: true
+
+# ?? COS ????????????????
+#os:
+#  client:
+#    host: your-custom-domain.com
+#    secretId: your-secret-id
+#    secretKey: your-secret-key
+#    region: ap-shanghai
+#    bucket: your-bucket-name
+ # AWS S3?MinIO ?????????????????????????????? MinIO??? S3 ????
+minio:
+  endpoint: http://localhost:9000
+  access-key: minioadmin
+  secret-key: minioadmin123
+  bucket: dida-ai-bucket
+  secure: false
+
+
+# Pexels ?????? Unsplash ? Pixabay ????????
+pexels:
+  api-key: FDl7GbozGWR7cczwEB894oEUCnLldautZ7LGJki9HPcpfbDRPfbPcLKf
+
+
+# ??? DashScope ?? only used in china
+#dashscope:
+#  api-key: <Your API Key>
+#  image-model: wan2.2-t2i-flash
+
+
