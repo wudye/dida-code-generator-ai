@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: 8123
   servlet:
     context-path: /api
     session:
@@ -57,7 +57,6 @@ springdoc:
   group-configs:
     - group: 'default'
       paths-to-match: '/**'
-      packages-to-scan: com.mwu.controller
 
 #  @Configuration
 #  public class SpringDocConfig {
@@ -139,17 +138,18 @@ logging:
 #      log-requests: true
 #      log-responses: true
 
-
 langchain4j:
-  embedding-store:
-    redis:
-      host: localhost
-      port: 6379
-      ttl: 86400 # 1 day
   open-ai:
-    chat-model:
+    # 推理 AI 模型配置（用于复杂的推理任务）
+    reasoning-streaming-chat-model:
       base-url: http://localhost:11434
       model-name: deepseek-r1:1.5b
+      max-tokens: 8192
+      log-requests: true
+      log-responses: true
+    routing-chat-model:
+      base-url: http://localhost:11434
+      model-name: qwen:0.5b
       max-tokens: 8192
       log-requests: true
       log-responses: true
@@ -159,13 +159,23 @@ langchain4j:
       max-tokens: 8192
       log-requests: true
       log-responses: true
-    # ... 其他 open-ai 配置 ...
-    routing-chat-model:
+    chat-model:
       base-url: http://localhost:11434
-      model-name: qwen:0.5b
+      model-name: deepseek-r1:1.5b
       max-tokens: 8192
       log-requests: true
       log-responses: true
+
+  embedding-store:
+    redis:
+      host: localhost
+      port: 6379
+      ttl: 86400 # 1 day
+
+
+
+
+
 
 # ?? COS ????????????????
 #os:
@@ -193,5 +203,6 @@ pexels:
 #dashscope:
 #  api-key: <Your API Key>
 #  image-model: wan2.2-t2i-flash
-
+code:
+  deploy-host: http://localhost/dist
 

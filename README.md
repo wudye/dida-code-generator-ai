@@ -24,6 +24,7 @@
 | containerization | Docker | - |  |
 | test | junit | latest | inner test |
 | test | postman | latest | api test |
+| communicate | kafka | latest | api message communicate |
 |  openapi | swagger3 | latest | api document |
 |  fault tolerance | resillence4j |latest| circuitbreaker and retry|
 

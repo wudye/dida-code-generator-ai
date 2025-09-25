@@ -1,125 +1,15 @@
-TODO deploy kubernetes cluster with kubeadm
-Kubernetes 并非仅适用于微服务架构，它同样可以用于部署和管理单体应用（Monolithic Application）。以下是详细说明：
-
-为什么 Kubernetes 也适合单体应用？
-自动化运维
-
-即使单体应用只有一个服务，Kubernetes 也能提供自动重启、健康检查、滚动更新等功能，减少人工干预。
-环境一致性
-
-通过容器化部署，确保开发、测试、生产环境完全一致，避免“在我机器上能跑”的问题。
-资源利用率优化
-
-Kubernetes 可以根据资源使用情况动态调整实例数量（如通过 HPA 扩展副本），即使单体应用也能受益。
-高可用性
-
-通过多副本部署，即使某个节点故障，Kubernetes 会自动将应用调度到其他节点运行。
-简化依赖管理
-
-单体应用可能依赖数据库、缓存等中间件，Kubernetes 可以统一管理这些依赖（如通过 StatefulSet 部署 MySQL）。
-单体应用在 Kubernetes 中的部署方式
-1. 简单部署（单副本）
-   Yaml
-   应用代码
-   apiVersion: apps/v1
-   kind: Deployment
-   metadata:
-   name: monolithic-app
-   spec:
-   replicas: 1  # 单副本
-   selector:
-   matchLabels:
-   app: monolithic
-   template:
-   metadata:
-   labels:
-   app: monolithic
-   spec:
-   containers:
-    - name: app
-      image: your-monolithic-image:latest
-      ports:
-        - containerPort: 8080
-2. 多副本部署（提高可用性）
-   Yaml
-   应用代码
-   apiVersion: apps/v1
-   kind: Deployment
-   metadata:
-   name: monolithic-app
-   spec:
-   replicas: 3  # 多副本
-   selector:
-   matchLabels:
-   app: monolithic
-   template:
-   spec:
-   containers:
-    - name: app
-      image: your-monolithic-image
-      resources:
-      limits:
-      cpu: "1"
-      memory: "1Gi"
-3. 暴露服务
-   Yaml
-   应用代码
-   apiVersion: v1
-   kind: Service
-   metadata:
-   name: monolithic-service
-   spec:
-   selector:
-   app: monolithic
-   ports:
-    - protocol: TCP
-      port: 80
-      targetPort: 8080
-      type: LoadBalancer  # 外部访问
-      单体应用 vs 微服务在 Kubernetes 中的差异
-      特性	单体应用	微服务
-      部署单元	单个容器（一个 Pod）	多个容器（多个 Pod）
-      资源分配	整体资源分配（如 4CPU+8GB）	分服务分配（如 0.5CPU+1GB 每服务）
-      扩展性	垂直扩展（增加单个实例资源）	水平扩展（增加实例数量）
-      复杂度	配置简单	需要服务网格（如 Istio）
-      适用场景	中小型项目、快速迭代	大型分布式系统
-      何时不建议用 Kubernetes 部署单体应用？
-      极简项目
-
-如果应用非常简单（如纯静态网站），直接使用传统虚拟机或 Serverless（如 AWS Lambda）更经济。
-资源受限
-
-Kubernetes 本身需要一定的资源开销（Master 节点 + Worker 节点），小团队可能维护成本过高。
-无状态性
-
-如果应用是无状态的，且不需要高可用，直接使用 Docker Compose 可能更轻量。
-最佳实践
-容器化优先
-
-即使不立即迁移到 Kubernetes，也应将单体应用容器化（Docker 化），为未来做准备。
-逐步拆分
-
-如果未来可能转向微服务，可以先在 Kubernetes 中运行单体应用，再逐步拆分为微服务。
-监控与日志
-
-使用 Prometheus + Grafana 监控资源使用， EFK （Elasticsearch+Fluentd+Kibana）收集日志。
-总结
-Kubernetes 完全支持单体应用，并能提供运维自动化、高可用等优势。是否使用取决于项目规模、团队能力和未来规划。
-如果需要具体配置示例或迁移指导，请告诉我！
-
-
-
-#      spring.data.redis.ttl 不是 Spring Boot 官方支持的标准配置项，不能直接在 application.yml 里全局设置所有缓存的过期时间。
-      ttl: 3600 # 1小时，单位是秒 缓存过期时间（秒）
-      timeout: 2000 # 2秒，单位是毫秒 连接超时时间
-@Bean
-public RedisCacheManager cacheManager(RedisConnectionFactory factory) {
-RedisCacheConfiguration config = RedisCacheConfiguration.defaultCacheConfig()
-.entryTtl(Duration.ofHours(1)); // 设置全局缓存过期时间
-return RedisCacheManager.builder(factory)
-.cacheDefaults(config)
-.build();
-}
+# how to visit the backend service pc static resource
+   StaticResourceController
+# use SpringContextUtil 工具类，用于在静态方法中获取 Spring 容器中的 Bean。它实现了 ApplicationContextAware 接口，从而能够获取并保存 Spring 的 ApplicationContext 实例。
+   SpringContextUtil
+# backend WebDriver 是 Selenium 提供的核心接口，用于自动化控制浏览器。它可以打开网页、查找元素、执行操作等。
+   WebScreenshotUtils backend to do the frontend page screenshot
+   WebDriverExample
+# Mermaid代码是一种用来描述流程图、时序图、架构图等图表的文本化标记语言。它通过简单的语法，能快速生成可视化的图形，常用于文档、技术说明和系统架构展示。Mermaid代码通常配合工具（如Mermaid CLI或在线编辑器）渲染为SVG、PNG等图片格式。
+    MermaidDiagramTool
+# LogoGeneratorTool to generate the logo image with AI
+   LogoGeneratorTool
+# TODO deploy kubernetes cluster with kubeadm
 
 
 
@@ -382,201 +272,159 @@ Pixabay 也很受欢迎，图片、插画、视频资源丰富，API 免费注�
    }
 
 
-server:
-port: 8080
-servlet:
-context-path: /api
-session:
-cookie:
-max-age: 2592000
-# session.cookie.max-age: 2592000 ?? Session Cookie ????????
-# ????????????????? 30 ??????????
-# Cookie??????????
-spring:
-application:
-name: dida-ai-monolithic
-session:
-store-type: redis
-timeout: 2592000 # 30??????
-datasource:
-driver-class-name: com.mysql.cj.jdbc.Driver
-url: jdbc:mysql://localhost:3306/dida_ai
-username: root
-password: 123456
-hikari:
-maximum-pool-size: 10
-minimum-idle: 5
-idle-timeout: 30000
-max-lifetime: 600000
-connection-timeout: 30000
-pool-name: HikariCP
-jpa:
-hibernate:
-ddl-auto: update
-show-sql: true
-properties:
-hibernate:
-format_sql: true
-dialect: org.hibernate.dialect.MySQLDialect
 
 
-data:
-redis:
-host: localhost
-port: 6379
-database: 0
-#      spring.data.redis.ttl ?? Spring Boot ???????????????? application.yml ???????????????
-      ttl: 3600 # 1??????? ?????????
-      timeout: 2000 # 2??????? ??????
-    # spring.data.redis.ttl ? timeout ????
-    # 1. spring.data.redis.ttl ???????????????????????????????????
-    # 2. timeout ? spring.session.timeout ???????????Session?????????????????????????
-# ttl?Time To Live????????????????????????????????????
-# timeout ? spring.session.timeout ???????????Session?????????????????????????
-      retryDelayStrategy: FullJitterDelay
-      reconnectionDelayStrategy: EqualJitterDelay
+# Spring Security Filter 与 HandlerInterceptor 执行顺序示例
+1. 执行顺序说明
+   Filter（包括 Spring Security）: 属于 Servlet 规范，在请求进入 Servlet 容器时首先执行
+   HandlerInterceptor: 属于 Spring MVC 框架，在请求通过 Filter 链后，进入 DispatcherServlet 时执行
+2. 示例代码
+   2.1 自定义 Filter
 
-# springdoc-openapi
-springdoc:
-group-configs:
-- group: 'default'
-paths-to-match: '/**'
-packages-to-scan: com.mwu.controller
+@Component
+@Order(1)
+public class CustomFilter implements Filter {
 
-#  @Configuration
-#  public class SpringDocConfig {
-#
-#  @Bean
-#  public GroupedOpenApi defaultApi() {
-#  return GroupedOpenApi.builder()
-#  .group("default")
-#  .pathsToMatch("/**")
-#  .packagesToScan("com.mwu.controller")
-#  .build();
-#}
-#}
+    @Override
+    public void doFilter(ServletRequest request, ServletResponse response, 
+                        FilterChain chain) throws IOException, ServletException {
+        System.out.println("1. CustomFilter - 请求进入，安全检查前");
+        chain.doFilter(request, response);
+        System.out.println("6. CustomFilter - 响应返回，请求处理完成");
+    }
+}
+2.2 Spring Security 配置
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
 
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http
+            .authorizeHttpRequests(authz -> authz
+                .requestMatchers("/public/**").permitAll()
+                .anyRequest().authenticated()
+            )
+            .formLogin(form -> form
+                .loginPage("/login")
+                .permitAll()
+            );
+        return http.build();
+    }
+}
+2.3 自定义 HandlerInterceptor
+@Component
+public class CustomInterceptor implements HandlerInterceptor {
 
-management:
-endpoints:
-web:
-exposure:
-include: health,info,prometheus
-endpoint:
-health:
-show-details: always
-prometheus:
-access: unrestricted
-metrics:
-distribution:
-percentiles-histogram:
-http.server.requests: true
-percentiles:
-http.server.requests: 0.5,0.75,0.95,0.99
-logging:
-level:
-root: info
-org.springframework.web: debug
-file:
-path: ./logs
-pattern:
-file: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
-console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    @Override
+    public boolean preHandle(HttpServletRequest request, 
+                           HttpServletResponse response, 
+                           Object handler) throws Exception {
+        System.out.println("3. CustomInterceptor - preHandle，Controller执行前");
+        return true; // 返回true继续执行，false中断执行
+    }
+    
+    @Override
+    public void postHandle(HttpServletRequest request, 
+                          HttpServletResponse response, 
+                          Object handler, 
+                          ModelAndView modelAndView) throws Exception {
+        System.out.println("4. CustomInterceptor - postHandle，Controller执行后");
+    }
+    
+    @Override
+    public void afterCompletion(HttpServletRequest request, 
+                               HttpServletResponse response, 
+                               Object handler, 
+                               Exception ex) throws Exception {
+        System.out.println("5. CustomInterceptor - afterCompletion，视图渲染后");
+    }
+}
+2.4 WebMvc 配置注册拦截器
+@Configuration
+public class WebConfig implements WebMvcConfigurer {
 
+    @Autowired
+    private CustomInterceptor customInterceptor;
+    
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        registry.addInterceptor(customInterceptor)
+                .addPathPatterns("/**")
+                .excludePathPatterns("/login", "/public/**");
+    }
+}
 
+2.5 Controller 示例
 
-## AI
-#langchain4j:
-#  open-ai:
-#    chat-model:
-#      base-url: https://api.deepseek.com
-#      api-key: sk-788914118a4b488299999a7cc10cdfd7
-#      model-name: deepseek-chat
-#      #      strict-json-schema: true
-#      #      response-format: json_object
-#      max-tokens: 8192
-#      log-requests: true
-#      log-responses: true
-#      max-retries: 3
-#    streaming-chat-model:
-#      base-url: https://api.deepseek.com
-#      api-key: sk-788914118a4b488299999a7cc10cdfd7
-#      model-name: deepseek-chat
-#      max-tokens: 8192
-#      log-requests: true
-#      log-responses: true
-#    # ?? AI ???????????????
-#    reasoning-streaming-chat-model:
-#      base-url: https://api.deepseek.com
-#      api-key: sk-788914118a4b488299999a7cc10cdfd7
-#      model-name: deepseek-reasoner
-#      max-tokens: 32768
-#      temperature: 0.1
-#      log-requests: true
-#      log-responses: true
-#    # ???? AI ???????????????
-#    routing-chat-model:
-#      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
-#      api-key: sk-788914118a4b488299999a7cc10cdfd7
-#      model-name: deepseek-chat
-#      max-tokens: 100
-#      log-requests: true
-#      log-responses: true
+@RestController
+public class TestController {
 
+    @GetMapping("/api/test")
+    public String test() {
+        System.out.println("4. TestController - 处理业务逻辑");
+        return "success";
+    }
+    
+    @GetMapping("/public/info")
+    public String publicInfo() {
+        System.out.println("4. TestController - 公共接口处理");
+        return "public info";
+    }
+}
 
-langchain4j:
-embedding-store:
-redis:
-host: localhost
-port: 6379
-ttl: 86400 # 1 day
-open-ai:
-chat-model:
-base-url: http://localhost:11434
-model-name: deepseek-r1:1.5b
-max-tokens: 8192
-log-requests: true
-log-responses: true
-streaming-chat-model:
-base-url: http://localhost:11434
-model-name: deepseek-r1:1.5b
-max-tokens: 8192
-log-requests: true
-log-responses: true
-# ... 其他 open-ai 配置 ...
-routing-chat-model:
-base-url: http://localhost:11434
-model-name: qwen:0.5b
-max-tokens: 8192
-log-requests: true
-log-responses: true
+3. 请求处理流程示例
+   当访问 /api/test（需要认证）时，执行顺序如下：
+   1. CustomFilter - 请求进入，安全检查前
+      2. Spring Security Filter - 执行认证和授权检查
+      3. CustomInterceptor - preHandle，Controller执行前
+      4. TestController - 处理业务逻辑
+      5. CustomInterceptor - postHandle，Controller执行后
+      6. CustomInterceptor - afterCompletion，视图渲染后
+      7. CustomFilter - 响应返回，请求处理完成
+   当访问 /public/info（公开接口）时，跳过 Spring Security 认证：
+   1. CustomFilter - 请求进入，安全检查前
+   3. CustomInterceptor - preHandle，Controller执行前
+   4. TestController - 公共接口处理
+   5. CustomInterceptor - postHandle，Controller执行后
+   6. CustomInterceptor - afterCompletion，视图渲染后
+   7. CustomFilter - 响应返回，请求处理完成
 
-# ?? COS ????????????????
-#os:
-#  client:
-#    host: your-custom-domain.com
-#    secretId: your-secret-id
-#    secretKey: your-secret-key
-#    region: ap-shanghai
-#    bucket: your-bucket-name
-# AWS S3?MinIO ?????????????????????????????? MinIO??? S3 ????
-minio:
-endpoint: http://localhost:9000
-access-key: minioadmin
-secret-key: minioadmin123
-bucket: dida-ai-bucket
-secure: false
+4. 关键要点
+   Filter 在请求进入 Servlet 容器时执行，可用于全局处理（如编码、安全）
+   Spring Security Filter 位于 Filter 链中，负责认证授权
+   HandlerInterceptor 在请求通过 Filter 链后执行，用于框架层面的处理
+   执行顺序：Filter → Spring Security → HandlerInterceptor → Controller
 
 
-# Pexels ?????? Unsplash ? Pixabay ????????
-pexels:
-api-key: FDl7GbozGWR7cczwEB894oEUCnLldautZ7LGJki9HPcpfbDRPfbPcLKf
 
+# Zipkin 与 Prometheus + Grafana 的对比：
+相似点
+监控工具：都是用于系统监控和问题诊断的工具
+数据可视化：都提供 Web UI 进行数据展示
+分布式系统支持：都适用于微服务和分布式架构
+主要区别
+Zipkin
+专注领域：分布式追踪（Tracing）
+核心功能：
+调用链路追踪
+服务间依赖分析
+请求路径可视化
+数据类型：跟踪请求在服务间的流转过程
+Prometheus + Grafana
+专注领域：指标监控（Metrics）和日志分析（Logging）
+核心功能：
+系统指标收集（CPU、内存、QPS等）
+时间序列数据存储
+多维度数据查询和告警
+数据类型：数值型指标和时间序列数据
+使用场景
+Zipkin：适合排查跨服务调用问题、分析请求延迟
+Prometheus + Grafana：适合监控系统性能、资源使用情况、业务指标
+两者通常互补使用，而非替代关系。
 
-# ??? DashScope ?? only used in china
-#dashscope:
-#  api-key: <Your API Key>
-#  image-model: wan2.2-t2i-flash
+# 不需要为 ThreadLocal 创建线程池。ThreadLocal 只是为每个已存在的线程维护独立的数据副本，并不会自动创建线程。它依赖于你应用中已有的线程（比如 Web 请求线程、异步任务线程等）。
+如果你的场景只涉及主线程或单线程执行，ThreadLocal 只会为当前线程存储数据，不会额外创建线程。如果你需要并发处理任务，可以考虑线程池，但那是为了任务调度和资源管理，与 ThreadLocal 的使用无直接关系。
 
 
 
