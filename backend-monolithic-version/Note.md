@@ -9,8 +9,9 @@
     MermaidDiagramTool
 # LogoGeneratorTool to generate the logo image with AI
    LogoGeneratorTool
-# TODO deploy kubernetes cluster with kubeadm
 
+# hread.ofVirtual() 是 Java 19 引入的虚拟线程创建方式，可以让你用更少的资源实现高并发异步任务。虚拟线程比传统线程更轻量，适合 IO 密集型或需要大量并发的场景。
+# TODO deploy kubernetes cluster with kubeadm
 
 
 

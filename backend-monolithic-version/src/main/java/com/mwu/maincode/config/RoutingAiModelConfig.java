@@ -32,7 +32,7 @@ public class RoutingAiModelConfig {
     /**
      * 创建用于路由判断的ChatModel
      */
-    @Bean
+    @Bean(name = "openAiChatModel")
     @Scope("prototype")
     public ChatModel routingChatModelPrototype() {
         return OpenAiChatModel.builder()
